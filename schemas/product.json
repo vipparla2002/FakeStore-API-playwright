@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product",
+  "type": "object",
+  "required": ["id", "title", "price", "description", "category", "image", "rating"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 1},
+    "price": {"type": "number", "exclusiveMinimum": 0},
+    "description": {"type": "string", "minLength": 1},
+    "category": {"enum": ["electronics", "jewelery", "men's clothing", "women's clothing"]},
+    "image": {"type": "string", "pattern": "^https://"},
+    "rating": {
+      "type": "object",
+      "required": ["rate", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "rate": {"type": "number", "minimum": 0, "maximum": 5},
+        "count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

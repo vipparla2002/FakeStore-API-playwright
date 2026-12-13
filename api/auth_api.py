@@ -1,14 +1,10 @@
+from playwright.sync_api import APIRequestContext, APIResponse
+
+
 class AuthAPI:
+    def __init__(self, request: APIRequestContext):
+        self.request = request
 
-    def __init__(self, client):
-        self.client = client
-
-    def login(self, username, password):
-
-        payload = {
-            "username": username,
-            "password": password
-        }
-
-        response = self.client.post("/auth/login", data=payload)
-        return response
+    def login(self, username: str | None = None, password: str | None = None) -> APIResponse:
+        body = {k: v for k, v in {"username": username, "password": password}.items() if v is not None}
+        return self.request.post("/auth/login", data=body)

@@ -1,4 +1,5 @@
-pytest
-playwright
-pytest-html
-jsonschema
+playwright==1.66.0
+pytest==9.2.0
+pytest-playwright==0.10.0
+pytest-html==4.2.0
+jsonschema==4.26.0

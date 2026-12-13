@@ -2,7 +2,7 @@ Module,Test Case ID,Test Scenario,Severity,Priority,Preconditions,Test Steps,Exp
 ,,,,,,,,,
 POSITIVE TEST CASES,,,,,,,,,
 ,,,,,,,,,
-Authentication,POS-001,Generate authentication token with valid credentials,High,High,Valid username and password available,"1. Send POST request to /auth/login 2. Provide valid username and password 3. Submit request","Status code should be 200. Authentication token should be returned.",,Not Executed
+Authentication,POS-001,Generate authentication token with valid credentials,High,High,Valid username and password available,"1. Send POST request to /auth/login 2. Provide valid username and password 3. Submit request","Status code should be 201 (Created). Authentication token should be returned.",,Not Executed
 Cart,POS-002,Create a new cart successfully,High,High,Valid authentication token available,"1. Send POST request to /carts 2. Provide valid userId, date and products array 3. Submit request","Status code should be 200/201. Cart should be created successfully with generated cart ID.",,Not Executed
 Cart,POS-003,Retrieve an existing cart and validate response schema,High,High,Existing cart ID available,"1. Send GET request to /carts/{id} 2. Validate response body against expected schema","Status code should be 200. Cart details should be returned and response should conform to the expected schema.",,Not Executed
 ,,,,,,,,,
