@@ -2,7 +2,7 @@
 
 [![API tests](https://github.com/vipparla2002/FakeStore-API-playwright/actions/workflows/api-tests.yml/badge.svg)](https://github.com/vipparla2002/FakeStore-API-playwright/actions/workflows/api-tests.yml)
 
-**TL;DR:** A runnable API test suite for the public [FakeStore API](https://fakestoreapi.com), written in Python with Playwright's `APIRequestContext` and pytest. It covers auth, products, carts and users with JSON Schema checks and parametrized cases. It also documents 10 places where FakeStore behaves differently from what you'd expect, each as a strict `xfail`. CI runs on every pull request (and on demand), and the HTML and JUnit reports are kept as build artifacts.
+**TL;DR:** A runnable API test suite for the public [FakeStore API](https://fakestoreapi.com), written in Python with Playwright's `APIRequestContext` and pytest. It covers auth, products, carts and users with JSON Schema checks and parametrized cases. It also documents 10 places where FakeStore behaves differently from what you'd expect, each as a strict `xfail`. CI runs when started by hand (Actions → API tests → Run workflow), and the HTML and JUnit reports are kept as build artifacts.
 
 ## What it shows
 
@@ -11,7 +11,7 @@
 - **Data-driven tests:** `@pytest.mark.parametrize` over product, user and cart ids, categories, limits, sort orders and every way a login can fail.
 - **Known quirks, as strict xfails:** behaviour that differs from the expectation is recorded, not hidden and not left red (see below). If FakeStore ever changes, the build turns red, so the suite never goes stale silently.
 - **Fail fast:** a health check stops the run with one clear message if the API is down or blocks the runner, instead of 50 confusing failures.
-- **CI:** runs on every pull request and on demand. The pass/fail table goes to the job summary, and HTML and JUnit reports are uploaded as artifacts.
+- **CI:** runs only when started by hand from the Actions tab. The pass/fail table goes to the job summary, and HTML and JUnit reports are uploaded as artifacts.
 
 ## Coverage
 
@@ -79,7 +79,7 @@ Results are written to `reports/report.html` and `reports/junit.xml`.
 
 ```text
 .
-├── .github/workflows/api-tests.yml   # CI: PRs and manual runs; job summary and report artifacts
+├── .github/workflows/api-tests.yml   # CI: manual runs only; job summary and report artifacts
 ├── api/                              # thin wrappers: one method per endpoint, returning the response
 │   ├── auth_api.py
 │   ├── carts_api.py
