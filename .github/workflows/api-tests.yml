@@ -1,27 +1,71 @@
-name: FakeStore API Tests
+name: API tests
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+  schedule:
+    # Nightly, so a change on FakeStore's side shows up here before anyone visits the repo.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04; 24.04 matches the UI demo and keeps runs predictable.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
+          cache: pip
 
+      # No browser install: Playwright's APIRequestContext makes HTTP calls without one.
       - name: Install dependencies
         run: |
+          python -m pip install --upgrade pip
           pip install -r requirements.txt
-          playwright install
 
       - name: Run tests
+        run: pytest
+
+      - name: Summarise results
+        if: ${{ !cancelled() }}
         run: |
-          pytest -v --html=reports/report.html --self-contained-html
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          path = Path("reports/junit.xml")
+          if not path.exists():
+              print("### API tests\n\nNo results: the run stopped before tests started (see the log).")
+              raise SystemExit
+          suite = ET.parse(path).getroot().find("testsuite")
+          total, failures, errors, skipped = (int(suite.get(k, 0)) for k in ("tests", "failures", "errors", "skipped"))
+          print("### API tests\n")
+          print("| Total | Passed | Failed | Errors | Known quirks (xfail) |")
+          print("|---|---|---|---|---|")
+          print(f"| {total} | {total - failures - errors - skipped} | {failures} | {errors} | {skipped} |")
+          for case in suite.iter("testcase"):
+              bad = case.find("failure") if case.find("failure") is not None else case.find("error")
+              if bad is not None:
+                  print(f"\n- **{case.get('classname')}::{case.get('name')}**: {(bad.get('message') or '').splitlines()[0][:200]}")
+          PY
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: reports/
+          retention-days: 14

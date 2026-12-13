@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "email", "username", "name", "address", "phone"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "email": {"type": "string", "format": "email"},
+    "username": {"type": "string", "minLength": 1},
+    "password": {"type": "string"},
+    "phone": {"type": "string", "minLength": 1},
+    "__v": {"type": "integer"},
+    "name": {
+      "type": "object",
+      "required": ["firstname", "lastname"],
+      "additionalProperties": false,
+      "properties": {"firstname": {"type": "string"}, "lastname": {"type": "string"}}
+    },
+    "address": {
+      "type": "object",
+      "required": ["city", "street", "number", "zipcode", "geolocation"],
+      "additionalProperties": false,
+      "properties": {
+        "city": {"type": "string"},
+        "street": {"type": "string"},
+        "number": {"type": "integer"},
+        "zipcode": {"type": "string"},
+        "geolocation": {
+          "type": "object",
+          "required": ["lat", "long"],
+          "additionalProperties": false,
+          "properties": {"lat": {"type": "string"}, "long": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cart echoed back by POST, PUT or PATCH",
+  "type": "object",
+  "required": ["id"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "userId": {"type": "integer", "minimum": 1},
+    "date": {"type": "string"},
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["productId", "quantity"],
+        "additionalProperties": false,
+        "properties": {
+          "productId": {"type": "integer", "minimum": 1},
+          "quantity": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}
